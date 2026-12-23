@@ -1,7 +1,7 @@
 // 페어 기숙사 배정 — Claude API 프록시 (Vercel 서버리스 함수)
 // API 키는 Vercel 환경변수 ANTHROPIC_API_KEY 에만 둡니다. 브라우저로는 절대 내려가지 않습니다.
 
-const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
+const MODEL = process.env.ANTHROPIC_MODEL || 'claude-opus-5-5';
 const PER_IP_DAILY = parseInt(process.env.DAILY_LIMIT_PER_IP || '5', 10);
 const GLOBAL_DAILY = parseInt(process.env.DAILY_LIMIT_TOTAL || '150', 10);
 const REDO_DAILY = parseInt(process.env.DAILY_REDO_PER_IP || '40', 10);

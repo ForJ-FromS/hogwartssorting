@@ -20,7 +20,7 @@
 | 이름 | 값 | 필수 |
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | 발급한 키 | 필수 |
-| `ANTHROPIC_MODEL` | 기본 `claude-sonnet-5-5`. 더 싸게 하려면 `claude-haiku-5-5` | 선택 |
+| `ANTHROPIC_MODEL` | 기본 `claude-opus-5-5`. 더 싸게 하려면 `claude-sonnet-5-5` 또는 `claude-haiku-5-5` | 선택 |
 | `DAILY_LIMIT_PER_IP` | 1인(IP)당 하루 횟수. 기본 5 (페어 한 번 = 1회) | 선택 |
 | `DAILY_LIMIT_TOTAL` | 사이트 전체 하루 횟수. 기본 150 | 선택 |
 | `DAILY_REDO_PER_IP` | 1인(IP)당 하루 「다시 해석」 횟수. 기본 40 (배정 횟수와 별개) | 선택 |
