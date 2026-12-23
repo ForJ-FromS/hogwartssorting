@@ -516,21 +516,21 @@
   .s5 .fr2 { position: absolute; inset: 30px; border: 1px solid rgba(216,185,104,.5); }
   .s5 .cr { position: absolute; width: 16px; height: 16px; border: 1px solid #d8b968; transform: rotate(45deg); background: #170a0d; }
   /* 고정 행 격자: 머리 / 이름 / 한 줄 / 선물 / 푸터 — 어떤 길이가 와도 서로 겹치지 않음 */
-  .s5 .in { position: absolute; inset: 52px 52px 50px; display: grid; grid-template-rows: 92px 150px 34px 1fr 44px; text-align: center; }
-  .s5.one .in { grid-template-rows: 92px 96px 0 1fr 44px; }
+  .s5 .in { position: absolute; inset: 44px 48px 46px; display: grid; grid-template-rows: 96px 132px 30px 1fr 42px; text-align: center; }
+  .s5.one .in { grid-template-rows: 96px 90px 0 1fr 42px; }
   .s5 .k1 { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 13px; color: #c9bfa6; letter-spacing: .04em; }
-  .s5 h1 { margin: 4px 0 0; font-family: 'IM Fell English SC', Georgia, serif; font-weight: 400; font-size: 50px; color: #d8b968; letter-spacing: .04em; line-height: 1; }
-  .s5 .k2 { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 13.5px; color: #c9bfa6; margin-top: 6px; }
-  .s5 .names { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 25px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; color: #f1e9d6; }
+  .s5 h1 { margin: 2px 0 0; font-family: 'IM Fell English SC', Georgia, serif; font-weight: 400; font-size: 46px; color: #d8b968; letter-spacing: .04em; line-height: 1; }
+  .s5 .k2 { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 13px; color: #c9bfa6; margin-top: 4px; line-height: 1.2; }
+  .s5 .names { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 23px; font-weight: 800; letter-spacing: -.01em; line-height: 1.12; color: #f1e9d6; }
   .s5.one .names { font-size: 30px; }
   .s5 .names .nmb { display: block; }
-  .s5 .names .amp { display: block; font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-weight: 400; color: #d8b968; font-size: 17px; line-height: 1.4; }
+  .s5 .names .amp { display: block; font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-weight: 400; color: #d8b968; font-size: 16px; line-height: 1.3; }
   .s5 .hs { display: block; font-family: 'IM Fell English SC', Georgia, serif; font-size: 11px; letter-spacing: .14em; color: #b39a63; font-weight: 400; line-height: 1.2; }
-  .s5 .hl { font-size: 13.5px; color: #e9e0cc; line-height: 34px; white-space: nowrap; overflow: hidden; }
-  .s5 .gifts { align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; width: 100%; max-width: 384px; margin: 0 auto; text-align: left; }
-  .s5.one .gifts { grid-template-columns: 1fr; max-width: 320px; text-align: center; }
-  .s5 .gifts p { font-size: 12.5px; color: #c9bfa6; line-height: 1.45; }
-  .s5 .gifts p b { display: block; color: #f1e9d6; font-size: 14px; margin-bottom: 2px; }
+  .s5 .hl { font-size: 13px; color: #e9e0cc; line-height: 30px; white-space: nowrap; }
+  .s5 .gifts { align-self: start; padding-top: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; width: 100%; max-width: 430px; margin: 0 auto; text-align: left; }
+  .s5.one .gifts { grid-template-columns: 1fr; max-width: 340px; text-align: center; }
+  .s5 .gifts p { font-size: 11.5px; color: #c9bfa6; line-height: 1.5; word-break: keep-all; }
+  .s5 .gifts p b { display: block; color: #f1e9d6; font-size: 13.5px; margin-bottom: 2px; }
   .s5 .gifts p i { font-style: normal; font-family: 'Plex Mono', monospace; font-size: 8.5px; letter-spacing: .14em; color: #b39a63; display: block; margin-bottom: 2px; }
   .s5 .gifts p span { display: block; }
   .s5 .when { align-self: end; font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 14.5px; color: #c9bfa6; line-height: 1.2; }
@@ -1376,11 +1376,11 @@
             ${rows.map(([t, fn]) => `<p class="r"><i>${t}</i><b>${esc(fn(p) || '')}</b></p>`).join('')}</div>`).join('')}</div>
           <p class="sign ital">Yours sincerely, The Sorting Hat</p></div></div>`;
     } else if (style === 's5') {
-      const g = (p) => `<p><i>${one ? 'WISHES FOR' : 'GIFT FOR ' + esc((chars.find((q) => q !== p) || {}).name || '')}</i><b>${esc(p.gift || '')}</b><span>${esc(short(p.gift_reason, one ? 60 : 44))}</span></p>`;
+      const g = (p) => `<p><i>${one ? 'WISHES FOR' : 'GIFT FOR ' + esc((chars.find((q) => q !== p) || {}).name || '')}</i><b>${esc(p.gift || '')}</b><span>${esc(p.gift_reason || '')}</span></p>`;
       html = `<div class="fr"></div><div class="fr2"></div>${[[14, 14], [510, 14], [14, 510], [510, 510]].map(([x, y]) => `<i class="cr" style="left:${x}px;top:${y}px"></i>`).join('')}
         <div class="in"><div class="hd5"><p class="k1">The pleasure of your company is requested at</p><h1>The Yule Ball</h1><p class="k2">${one ? 'for' : 'for the partners'}</p></div>
           <div class="names">${chars.map((p, i) => `${i ? '<span class="amp">&amp;</span>' : ''}<span class="nmb">${esc(p.name || '')}<span class="hs">${en(p)}</span></span>`).join('')}</div>
-          <p class="hl">${one ? '' : esc(short(rel.ask_short, 34))}</p>
+          <p class="hl">${one ? '' : esc(rel.ask_short || '')}</p>
           <div class="gifts">${chars.map(g).join('')}</div>
           <p class="when">Christmas night · The Great Hall · Eight o'clock<b>HOGWARTS SCHOOL OF WITCHCRAFT AND WIZARDRY</b></p></div>`;
     } else {
