@@ -127,6 +127,29 @@
   .tgl { border: 1px dashed var(--fieldline); background: transparent; color: var(--sub); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 13px; }
   .tgl[aria-pressed=true] { border-style: solid; border-color: #8a6a3a; background: #f7f1e4; color: #6b4f22; }
   .tgl[aria-pressed=true]::before { content: '✓ '; }
+  .xbox { margin-top: 14px; border-radius: 12px; padding: 14px 18px; background: linear-gradient(135deg, #133126, #1b3d2f); color: #efe6d2; border: 1px solid rgba(216,185,104,.45); }
+  .xh { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .xt { font-family: 'IM Fell English SC', Georgia, serif; font-size: 18px; color: #d8b968; letter-spacing: .04em; margin: 0; }
+  .xt small { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 14px; color: #c9bfa6; letter-spacing: 0; margin-left: 8px; }
+  .sw { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #efe6d2; background: transparent; border: 0; padding: 4px 0; }
+  .sw i { width: 38px; height: 22px; border-radius: 999px; background: rgba(255,255,255,.18); position: relative; display: inline-block; transition: background .15s; }
+  .sw i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #efe6d2; transition: left .15s; }
+  .sw[aria-pressed=true] i { background: #d8b968; }
+  .sw[aria-pressed=true] i::after { left: 19px; background: #133126; }
+  .xseg { border-color: rgba(216,185,104,.45); background: transparent; margin-top: 12px; }
+  .xseg button { color: #d9cfb7; }
+  .xseg button[aria-pressed=true] { background: #d8b968; color: #1b2a22; }
+  .xd { font-size: 13px; color: #c9bfa6; margin: 10px 0 0; line-height: 1.6; }
+  .xitems { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .xitems span { font-size: 12px; border: 1px solid rgba(216,185,104,.4); border-radius: 999px; padding: 2px 10px; color: #e9dfc8; }
+  /* 결과 하단: 크리스마스 추가 뽑기 */
+  .xadd { margin-top: 18px; background: #fff; border-radius: 12px; padding: 16px 18px; box-shadow: 0 16px 34px -28px rgba(40,30,20,.45); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .xadd p { font-size: 13.5px; color: var(--sub); }
+  .xadd b { font-size: 14px; color: var(--ink); display: block; margin-bottom: 2px; }
+  .xadd .btn.xbtn { background: #5c1620; border-color: #5c1620; color: #fff; }
+  /* 결과 보기: 크리스마스 탭 */
+  #view button[data-view="3"] { color: #1b3d2f; }
+  #view button[data-view="3"][aria-pressed=true] { background: #133126; color: #d8b968; }
   .resumebox { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #f7f1e4; color: #5d4a2a; font-size: 13.5px; line-height: 1.65; }
   .files li .n2 { color: var(--faint); font-size: 12px; }
   .files { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -186,7 +209,7 @@
   /* 항목 수정 · 다시 해석 */
   .item { position: relative; }
   .tools { position: absolute; right: 0; top: 14px; display: none; gap: 4px; }
-  .sheet.editable .item:hover .tools, .sheet.editable .item:focus-within .tools, .sheet.editable .bond:hover .tools, .sheet.editable .bond:focus-within .tools, .sheet.editable.touch .tools { display: flex; }
+  .sheet.editable .item:hover .tools, .sheet.editable .item:focus-within .tools, .sheet.editable .bond:hover .tools, .sheet.editable .bond:focus-within .tools, .sheet.editable .ask:hover .tools, .sheet.editable .ask:focus-within .tools, .sheet.editable.touch .tools { display: flex; }
   .bond .tools { top: 30px; right: 36px; }
   body.record .bond .tools { right: 0; }
   .sheet.saving .tools { display: none !important; }
@@ -446,6 +469,68 @@
   body.glass .body { background: rgba(255, 255, 255, .78); border: 1px solid rgba(255, 255, 255, .95); border-radius: 16px; padding: 4px 20px; box-shadow: 0 10px 24px -18px rgba(30, 40, 60, .5); }
 
   #split[aria-pressed=true] { background: var(--h, #3b5673); color: #fff; border-color: transparent; background: var(--btn); }
+  /* ===== 크리스마스 카드 (결과) ===== */
+  body[class] .sheet.xmas { background: linear-gradient(170deg, #0f2a20 0%, #132f25 55%, #1a1f22 100%) !important; color: #efe6d2 !important; padding: 12px !important; border-radius: 6px; max-width: 1000px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7) !important; outline: 0 !important; border: 0 !important; overflow: visible; }
+  body[class] .sheet.xmas .frame, body[class] .sheet.xmas .doc { display: none; }
+  body[class] .sheet.xmas .v.plain, body[class] .sheet.xmas .q { color: #e9e0cc; }
+  body[class] .sheet.xmas .tools button { color: #e9dfc8 !important; }
+  body[class] .sheet.xmas .xf { border: 1px solid rgba(216,185,104,.55); outline: 1px solid rgba(216,185,104,.55); outline-offset: -6px; padding: 30px 36px 34px; }
+  body[class] .sheet.xmas .xhead { text-align: center; position: relative; }
+  body[class] .sheet.xmas .xk { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 16px; color: #c9bfa6; }
+  body[class] .sheet.xmas h2 { margin: 2px 0 0; font-family: 'IM Fell English SC', Georgia, serif; font-weight: 400; font-size: 40px; color: #d8b968; letter-spacing: .04em; line-height: 1.1; }
+  body[class] .sheet.xmas .orn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0; color: #d8b968; }
+  body[class] .sheet.xmas .orn i { width: 80px; height: 1px; background: currentColor; display: block; } body[class] .sheet.xmas .orn b { width: 8px; height: 8px; transform: rotate(45deg); border: 1px solid currentColor; }
+  body[class] .sheet.xmas .ask { max-width: 40em; margin: 0 auto; text-align: center; position: relative; }
+  body[class] .sheet.xmas .ask .t { font-size: 12.5px; font-weight: 700; color: #d8b968; margin-bottom: 2px; }
+  body[class] .sheet.xmas .ask .v { font-size: 15px; line-height: 1.7; color: #e9e0cc; }
+  body[class] .sheet.xmas .ask .ph { background: rgba(216,185,104,.25); }
+  body[class] .sheet.xmas .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 !important; margin-top: 26px; border-top: 1px solid rgba(216,185,104,.3); }
+  body[class] .sheet.xmas.solo .cols { grid-template-columns: 1fr; }
+  body[class] .sheet.xmas .person { padding: 22px 26px 0 !important; }
+  body[class] .sheet.xmas .person + .person { border-left: 1px solid rgba(216,185,104,.25) !important; border-top: 0 !important; }
+  body[class] .sheet.xmas .nm { font-size: 23px; font-weight: 800; color: #f1e9d6; margin: 0; }
+  body[class] .sheet.xmas .house { color: var(--h2) !important; font-size: 14px; margin: 0 0 4px; }
+  body[class] .sheet.xmas .item { border-bottom: 1px solid rgba(216,185,104,.18) !important; padding: 14px 0; }
+  body[class] .sheet.xmas .item:last-child { border-bottom: 0; }
+  body[class] .sheet.xmas .t { color: #d8b968 !important; }
+  body[class] .sheet.xmas .v { color: #f1e9d6 !important; font-size: 15px; }
+  body[class] .sheet.xmas .n { border-left-color: var(--h2) !important; color: #c9bfa6 !important; }
+  body[class] .sheet.xmas .ph { background: rgba(216,185,104,.22); }
+  body[class] .sheet.xmas .tools button { background: rgba(255,255,255,.08); border-color: rgba(216,185,104,.4); color: #e9dfc8; }
+  body[class] .sheet.xmas .ef input, body[class] .sheet.xmas .ef textarea { background: rgba(255,255,255,.06); color: #efe6d2; border-color: rgba(216,185,104,.35); }
+  body[class] .sheet.xmas .ef label { color: #b39a63; }
+  body[class] .sheet.xmas .ef .btn { background: rgba(255,255,255,.08); color: #efe6d2; border-color: rgba(216,185,104,.4); }
+  body[class] .sheet.xmas .ef .btn.primary { background: #d8b968; color: #1b2a22; border-color: #d8b968; }
+  body[class] .sheet.xmas .ask .tools { right: -70px; top: 0; }
+  @media (max-width: 680px) {
+    body[class] .sheet.xmas .cols { grid-template-columns: 1fr; }
+    body[class] .sheet.xmas .person + .person { border-left: 0; border-top: 1px solid rgba(216,185,104,.25); margin-top: 18px; }
+    body[class] .sheet.xmas .xf { padding: 22px 18px 24px; }
+    body[class] .sheet.xmas .person { padding: 18px 4px 0; }
+    body[class] .sheet.xmas h2 { font-size: 30px; }
+    body[class] .sheet.xmas .ask .tools { right: 0; top: -30px; }
+  }
+  /* ===== 무도회 초대장 (1080) ===== */
+  .sq.s5 { background: radial-gradient(ellipse at 50% 30%, #2a0f15 0%, #170a0d 70%); color: #efe6d2; }
+  .s5 .fr { position: absolute; inset: 22px; border: 1px solid #d8b968; }
+  .s5 .fr2 { position: absolute; inset: 30px; border: 1px solid rgba(216,185,104,.5); }
+  .s5 .cr { position: absolute; width: 16px; height: 16px; border: 1px solid #d8b968; transform: rotate(45deg); background: #170a0d; }
+  .s5 .in { position: absolute; inset: 54px 52px 52px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .s5 .k1 { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 13px; color: #c9bfa6; letter-spacing: .04em; }
+  .s5 h1 { margin: 6px 0 0; font-family: 'IM Fell English SC', Georgia, serif; font-weight: 400; font-size: 52px; color: #d8b968; letter-spacing: .04em; line-height: 1; }
+  .s5 .k2 { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 14px; color: #c9bfa6; margin-top: 8px; }
+  .s5 .names { margin-top: 18px; font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; color: #f1e9d6; display: flex; flex-direction: column; align-items: center; }
+  .s5 .names .nmb { display: block; text-align: center; }
+  .s5 .names .amp { display: block; width: 100%; text-align: center; font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-weight: 400; color: #d8b968; font-size: 20px; margin: 2px 0; }
+  .s5 .hs { display: block; font-family: 'IM Fell English SC', Georgia, serif; font-size: 11.5px; letter-spacing: .14em; color: #b39a63; font-weight: 400; }
+  .s5 .hl { margin-top: 14px; font-size: 14px; color: #e9e0cc; max-width: 24em; line-height: 1.6; }
+  .s5 .gifts { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; width: 100%; max-width: 380px; text-align: left; }
+  .s5.one .gifts { grid-template-columns: 1fr; max-width: 300px; text-align: center; }
+  .s5 .gifts p { font-size: 12.5px; color: #c9bfa6; line-height: 1.45; }
+  .s5 .gifts p b { display: block; color: #f1e9d6; font-size: 13.5px; }
+  .s5 .gifts p i { font-style: normal; font-family: 'Plex Mono', monospace; font-size: 8.5px; letter-spacing: .14em; color: #b39a63; display: block; margin-bottom: 1px; }
+  .s5 .when { margin-top: auto; font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 15px; color: #c9bfa6; }
+  .s5 .when b { display: block; font-family: 'Plex Mono', monospace; font-style: normal; font-weight: 400; font-size: 9.5px; letter-spacing: .24em; color: #b39a63; margin-top: 6px; }
   .after { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; align-items: center; }
   #stage { position: fixed; left: -10000px; top: 0; width: 1000px; }
 
@@ -513,6 +598,18 @@
         <button type="button" data-mode="solo" aria-pressed="false">1인</button>
       </div>
       <button type="button" class="tgl" id="resume" aria-pressed="false">이전 결과 이어 쓰기</button>
+    </div>
+    <div class="xbox" id="xbox">
+      <div class="xh"><p class="xt">Christmas at Hogwarts<small>Yule Ball Edition · 기간 한정</small></p>
+        <button type="button" class="sw" id="xmasOn" aria-pressed="false"><i></i>크리스마스 항목 켜기</button></div>
+      <div id="xopts" hidden>
+        <div class="seg xseg" id="xmode" role="group" aria-label="크리스마스 방식">
+          <button type="button" data-xmode="with" aria-pressed="true">프로필 + 크리스마스 한 번에</button>
+          <button type="button" data-xmode="only" aria-pressed="false">크리스마스만 따로</button>
+        </div>
+        <p class="xd" id="xdesc">「한 번에」는 기존 프로필 카드에 크리스마스 항목까지 같이 씁니다. 「따로」는 크리스마스 카드만 짧게 뽑아서 금방 끝납니다.</p>
+        <div class="xitems"><span>크리스마스 무도회</span><span>서로에게 준 선물</span><span>소망의 거울</span></div>
+      </div>
     </div>
     <div class="resumebox" id="resumebox" hidden>
       <b>예전에 저장한 결과 카드 이미지</b>와 <b>원래 자료</b>를 함께 넣어 주세요. 카드에 이미 있는 내용은 그대로 옮기고, 그때 없던 항목(보가트, O.W.L. 성적, 기숙사 점수 등)만 새로 채웁니다. 긴 카드 이미지는 자동으로 나눠서 읽습니다.
@@ -595,6 +692,7 @@
       <button type="button" data-view="1" aria-pressed="true">앞 장</button>
       <button type="button" data-view="2" aria-pressed="false">뒷 장</button>
       <button type="button" data-view="0" aria-pressed="false">한 장으로</button>
+      <button type="button" data-view="3" aria-pressed="false" id="viewX" hidden>크리스마스</button>
     </div></div>
     <div class="sheet" id="sheet"></div>
     <div class="after">
@@ -603,6 +701,7 @@
       <button type="button" class="btn" id="again">자료 고쳐서 다시 배정</button>
       <span class="hint" id="remain"></span>
     </div>
+    <div class="xadd" id="xadd" hidden><div><b>크리스마스 항목도 볼까요?</b><p>지금 결과는 그대로 두고, 무도회·선물·소망의 거울만 더 뽑아 크리스마스 카드를 만듭니다.</p></div><button type="button" class="btn xbtn" id="xaddBtn">크리스마스 카드 뽑기</button></div>
     <div class="sqpanel" id="sqpanel">
       <div>
         <h3>요약 카드</h3>
@@ -612,6 +711,7 @@
           <button type="button" data-sq="s2" aria-pressed="false">통지서</button>
           <button type="button" data-sq="s3" aria-pressed="false">학생증 · 명찰</button>
           <button type="button" data-sq="s4" aria-pressed="false">학생증 · 클래식</button>
+          <button type="button" data-sq="s5" aria-pressed="false" id="sqX" hidden>무도회 초대장</button>
         </div>
         <div class="langbar" id="langbar" hidden>
           <div class="seg" id="lang" role="group" aria-label="학생증 표기">
@@ -652,6 +752,8 @@
   };
   const MAX_IMAGES = 4, MAX_IMAGES_RESUME = 10, MAX_TEXT = 24000;
   let resume = false;
+  let xmasOn = false, xmode = 'with';
+  const hasXmas = () => !!(state && state.characters && state.characters.some((p) => p && (p.gift || p.mirror || p.dress_robe)));
   const imageLimit = () => (resume ? MAX_IMAGES_RESUME : MAX_IMAGES);
   const partCount = () => images.reduce((n, im) => n + im.parts.length, 0);
   let images = [];
@@ -780,6 +882,15 @@
     $('files').innerHTML = images.map((im, i) =>
       `<li>${esc(im.name)}${im.parts.length > 1 ? ` <span class="n2">${im.parts.length}조각</span>` : ''}<button type="button" data-i="${i}" aria-label="${esc(im.name)} 삭제">×</button></li>`).join('');
   }
+  // 크리스마스 옵션
+  function setXmasUI() {
+    $('xmasOn').setAttribute('aria-pressed', String(xmasOn));
+    $('xopts').hidden = !xmasOn;
+    document.querySelectorAll('#xmode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.xmode === xmode)));
+    $('go').textContent = resume ? '빈 항목 채우기' : (xmasOn && xmode === 'only' ? '크리스마스 카드 뽑기' : (xmasOn ? '기숙사 배정 + 크리스마스' : '기숙사 배정하기'));
+  }
+  $('xmasOn').addEventListener('click', () => { xmasOn = !xmasOn; setXmasUI(); });
+  $('xmode').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { xmode = b.dataset.xmode; setXmasUI(); } });
   $('resume').addEventListener('click', () => {
     resume = !resume;
     $('resume').setAttribute('aria-pressed', String(resume));
@@ -787,7 +898,7 @@
     $('dropnote').textContent = resume
       ? '예전 결과 카드 이미지(PNG)와 자료 파일을 넣어 주세요. 긴 이미지는 나눠서 읽습니다. 여기에 끌어다 놓아도 됩니다.'
       : 'txt · md 파일은 본문에 이어 붙고, 이미지는 최대 4장까지 함께 읽습니다. 여기에 끌어다 놓아도 됩니다.';
-    $('go').textContent = resume ? '빈 항목 채우기' : '기숙사 배정하기';
+    setXmasUI();
   });
   $('files').addEventListener('click', (e) => {
     const i = e.target.dataset && e.target.dataset.i;
@@ -862,20 +973,23 @@
     const solo = mode === 'solo';
     const names = solo ? [$('n1').value.trim()] : [$('n1').value.trim(), $('n2').value.trim()];
     const houses = solo ? [$('h1').dataset.value] : [$('h1').dataset.value, $('h2').dataset.value];
-    const base = { mode, names, houses, resume, text: text.value.trim(), images: images.flatMap((im) => im.parts), job: jobId() };
+    const xmasWith = xmasOn && xmode === 'with', xmasOnly = xmasOn && xmode === 'only';
+    const base = { mode, names, houses, resume, xmas: xmasWith, text: text.value.trim(), images: images.flatMap((im) => im.parts), job: jobId() };
     if (base.text.length < 30 && !images.length) return fail('자료가 너무 짧습니다. 설정을 조금 더 넣어 주세요.');
     if (JSON.stringify(base).length > 4_000_000) return fail('첨부 용량이 너무 큽니다. 이미지 수를 줄여 주세요.');
 
     streams.forEach((ac) => ac.abort()); streams = [];
-    state = { solo, characters: solo ? [{}] : [{}, {}], relationship: solo ? null : {}, done: false, names, base, editing: null, busy: null };
+    state = { solo, characters: solo ? [{}] : [{}, {}], relationship: solo ? null : {}, done: false, names, base, editing: null, busy: null, xmasOnly, xmasWith };
     $('saves').innerHTML = ''; $('stage').innerHTML = '';
     $('remain').textContent = '모자가 생각하는 중입니다. 결과가 나오는 대로 채워집니다.';
+    if (xmasOnly || xmasWith) setView(3, true); else if (view === 3) setView(1, true);
     renderLive(); show(result);
 
-    const jobs = state.characters.map((_, i) => streamPart({ ...base, part: 'character', index: i }, (json) => {
+    const cpart = xmasOnly ? 'xmas_character' : 'character', rpart = xmasOnly ? 'xmas_relationship' : 'relationship';
+    const jobs = state.characters.map((_, i) => streamPart({ ...base, part: cpart, index: i }, (json) => {
       const p = partialParse(json); if (p && typeof p === 'object') { state.characters[i] = p; scheduleRender(); }
     }));
-    if (!solo) jobs.push(streamPart({ ...base, part: 'relationship' }, (json) => {
+    if (!solo) jobs.push(streamPart({ ...base, part: rpart }, (json) => {
       const p = partialParse(json); if (p && typeof p === 'object') { state.relationship = p; scheduleRender(); }
     }));
     try {
@@ -893,6 +1007,25 @@
     }
   });
   $('again').addEventListener('click', () => { streams.forEach((ac) => ac.abort()); streams = []; show(form); });
+
+  // 이미 나온 결과에 크리스마스 항목만 덧붙이기 (자료는 다시 보내고, 기숙사는 결과에서 가져감)
+  $('xaddBtn').addEventListener('click', async () => {
+    if (!state || !state.done || state.xbusy) return;
+    const b = $('xaddBtn'); b.disabled = true; b.textContent = '뽑는 중…';
+    state.xbusy = true;
+    const base = { ...state.base, job: jobId(), houses: state.characters.map((p) => p.house || ''), names: state.characters.map((p) => p.name || '') };
+    const jobs = state.characters.map((_, i) => streamPart({ ...base, part: 'xmas_character', index: i }, (json) => {
+      const p = partialParse(json); if (p && typeof p === 'object') { const { name, house, ...rest } = p; state.characters[i] = { ...state.characters[i], ...rest }; scheduleRender(); }
+    }));
+    if (!state.solo) jobs.push(streamPart({ ...base, part: 'xmas_relationship' }, (json) => {
+      const p = partialParse(json); if (p && typeof p === 'object') { state.relationship = { ...(state.relationship || {}), ask: p.ask, ask_short: p.ask_short }; scheduleRender(); }
+    }));
+    setView(3, true); renderLive();
+    try { await Promise.all(jobs); clearTimeout(rerenderTimer); rerenderTimer = 0; }
+    catch (err) { $('remain').textContent = err.message === 'Failed to fetch' ? '서버에 연결하지 못했습니다.' : err.message; }
+    state.xbusy = false; b.disabled = false; b.textContent = '크리스마스 카드 뽑기';
+    renderLive(); finishButtons();
+  });
 
   // ---------- 결과 그리기 ----------
   // 두 디자인이 같은 마크업을 쓰고, 모양은 body 의 테마 클래스(CSS)로만 바뀝니다.
@@ -1008,6 +1141,10 @@
     else if (f === 'boggart') fields = `<label>보가트의 모습</label>${inp('boggart', p.boggart)}<label>이유</label>${ta('boggart_reason', p.boggart_reason, 3)}`;
     else if (f === 'amortentia') fields = [0, 1, 2].map((k) => { const a = (p.amortentia || [])[k]; const o = typeof a === 'string' ? { scent: a } : (a || {}); return `${inp('scent' + k, o.scent, '냄새')}${ta('source' + k, o.source, 1)}`; }).join('');
     else if (f === 'career') fields = `<label>직업</label>${inp('career', p.career)}<label>이유</label>${ta('career_reason', p.career_reason, 3)}`;
+    else if (f === 'dress') fields = `<label>드레스 로브</label>${ta('dress_robe', p.dress_robe)}<label>춤</label>${ta('dance', p.dance)}`;
+    else if (f === 'gift') fields = `<label>선물</label>${inp('gift', p.gift)}<label>이유</label>${ta('gift_reason', p.gift_reason)}`;
+    else if (f === 'mirror') fields = `<label>거울에 보이는 것</label>${inp('mirror', p.mirror)}<label>이유</label>${ta('mirror_reason', p.mirror_reason)}`;
+    else if (f === 'ask') fields = `<label>무도회 신청 장면</label>${ta('ask', p.ask, 3)}<label>초대장 한 줄</label>${inp('ask_short', p.ask_short)}`;
     return `<form class="ef" data-form="${i}:${f}">${fields}<div class="row"><button type="submit" class="btn primary">저장</button><button type="button" class="btn" data-cancel>취소</button></div></form>`;
   }
   function readForm(form, f) {
@@ -1025,6 +1162,10 @@
     if (f === 'boggart') return { boggart: g('boggart'), boggart_reason: g('boggart_reason') };
     if (f === 'amortentia') return { amortentia: [0, 1, 2].map((k) => ({ scent: g('scent' + k), source: g('source' + k) })).filter((a) => a.scent) };
     if (f === 'career') return { career: g('career'), career_reason: g('career_reason') };
+    if (f === 'dress') return { dress_robe: g('dress_robe'), dance: g('dance') };
+    if (f === 'gift') return { gift: g('gift'), gift_reason: g('gift_reason') };
+    if (f === 'mirror') return { mirror: g('mirror'), mirror_reason: g('mirror_reason') };
+    if (f === 'ask') return { ask: g('ask'), ask_short: g('ask_short') };
     return {};
   }
   // 열려 있는 수정 폼이 있으면 그 내용을 저장합니다 (다른 걸 누를 때 고친 게 날아가지 않게)
@@ -1117,15 +1258,38 @@
     el.dataset.file = fname(`${na || '인물1'}_${nb || '인물2'}_기숙사배정${part ? '_' + part : ''}`);
   }
 
-  // ---------- 결과 보기: 1 앞 장 / 2 뒷 장 / 0 한 장으로 ----------
+  // ---------- 크리스마스 카드 ----------
+  function xmasPerson(p, i) {
+    p = (p && typeof p === 'object') ? p : {};
+    const h = house(p.house);
+    const giftT = state.solo ? '받고 싶은 선물' : '상대에게 준 선물';
+    return `<article class="person" style="--h:${h.c};--h2:${h.c2}">
+      <p class="nm">${tx(p.name, 30)}</p><p class="house">${esc(h.en || '')}</p>
+      ${item(i, 'dress', '드레스 로브 · 춤', `<p class="v plain">${tx(p.dress_robe, 90)}</p><p class="n">${tx(p.dance, 80)}</p>`)}
+      ${item(i, 'gift', giftT, `<p class="v">${tx(p.gift, 35)}</p><p class="n">${tx(p.gift_reason, 85)}</p>`)}
+      ${item(i, 'mirror', '소망의 거울', `<p class="v">${tx(p.mirror, 45)}</p><p class="n">${tx(p.mirror_reason, 80)}</p>`)}
+    </article>`;
+  }
+  function xmasSheet(el, chars, rel) {
+    rel = rel || {};
+    currentKeep = () => true;
+    const one = state.solo;
+    el.className = 'sheet xmas' + (one ? ' solo' : '');
+    const askBlock = one ? '' : `<div class="ask${isBusy(-1, 'ask') ? ' busy' : ''}${state.done ? ' has-tools' : ''}">${isEditing(-1, 'ask') ? editForm(-1, 'ask') : `<p class="t">무도회 신청</p><p class="v">${tx(rel.ask, 95)}</p>${tools(-1, 'ask')}`}</div>`;
+    el.innerHTML = `<div class="xf"><div class="xhead"><p class="xk">Christmas at Hogwarts</p><h2>The Yule Ball</h2><div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>${askBlock}</div>
+      <div class="cols">${chars.map((p, i) => xmasPerson(p, i)).join('')}</div></div>`;
+    el.dataset.file = fname(`${chars.map((p) => (p && p.name) || '인물').join('_')}_크리스마스`);
+  }
+
+  // ---------- 결과 보기: 1 앞 장 / 2 뒷 장 / 0 한 장으로 / 3 크리스마스 ----------
   let view = 1;
   try { const v = localStorage.getItem('sorting-view'); if (v === '0' || v === '1' || v === '2') view = Number(v); } catch (_) {}
-  function setView(v) {
+  function setView(v, quiet) {
     if (state && state.editing) commitOpenForm();
     view = v;
     document.querySelectorAll('#view button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === v)));
-    try { localStorage.setItem('sorting-view', String(v)); } catch (_) {}
-    if (state) renderLive();
+    if (v !== 3) { try { localStorage.setItem('sorting-view', String(v)); } catch (_) {} }
+    if (state && !quiet) renderLive();
   }
   $('view').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setView(Number(b.dataset.view)); window.scrollTo({ top: $('result').offsetTop - 10 }); } });
   setView(view);
@@ -1134,10 +1298,20 @@
   function renderLive() {
     if (!state) return;
     const sheet = $('sheet');
-    if (state.solo) soloSheet(sheet, state.characters[0], view);
+    const xm = state.xmasOnly || state.xmasWith || hasXmas() || (state.xbusy);
+    $('viewX').hidden = !xm;
+    document.querySelectorAll('#view button').forEach((b) => { if (Number(b.dataset.view) !== 3) b.hidden = !!state.xmasOnly; });
+    if (view === 3 && !xm) view = 1;
+    if (state.xmasOnly && view !== 3) view = 3;
+    document.querySelectorAll('#view button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === view)));
+    if (view === 3) xmasSheet(sheet, state.characters, state.relationship);
+    else if (state.solo) soloSheet(sheet, state.characters[0], view);
     else pairSheet(sheet, state.characters, state.relationship, view);
-    sheet.classList.toggle('live', !state.done);
+    sheet.classList.toggle('live', !state.done || !!state.xbusy);
     $('sqpanel').hidden = !state.done;
+    $('xadd').hidden = !(state.done && !xm && state.base && state.base.job !== 'demo');
+    $('sqX').hidden = !xm;
+    if (!xm && sqStyle === 's5') sqStyle = 's1';
     sheet.classList.toggle('editable', !!state.done);
     sheet.classList.toggle('touch', TOUCH);
   }
@@ -1150,11 +1324,14 @@
       b.addEventListener('click', () => save(b, target));
       saves.appendChild(b);
     };
-    if (state.solo) addBtn('카드 저장', { kind: 'solo', i: 0 }, true);
-    else {
-      addBtn('페어 카드 저장', { kind: 'pair' }, true);
-      state.characters.forEach((p, i) => addBtn(`${p.name || '인물'} 카드 저장`, { kind: 'solo', i }, false));
+    if (!state.xmasOnly) {
+      if (state.solo) addBtn('카드 저장', { kind: 'solo', i: 0 }, true);
+      else {
+        addBtn('페어 카드 저장', { kind: 'pair' }, true);
+        state.characters.forEach((p, i) => addBtn(`${p.name || '인물'} 카드 저장`, { kind: 'solo', i }, false));
+      }
     }
+    if (state.xmasOnly || hasXmas()) addBtn('크리스마스 카드 저장', { kind: 'xmas' }, !!state.xmasOnly);
     addBtn('요약 카드 저장', { kind: 'square' }, false);
     renderSqPanel();
     persist();
@@ -1162,7 +1339,7 @@
 
   // ---------- 트위터용 정사각형 요약 카드 (s1 대출 카드 / s2 통지서 / s3 학생증 명찰 / s4 학생증 클래식) ----------
   let sqStyle = 's1';
-  try { const v = localStorage.getItem('sorting-sq'); if (['s1', 's2', 's3', 's4'].includes(v)) sqStyle = v; } catch (_) {}
+  try { const v = localStorage.getItem('sorting-sq'); if (['s1', 's2', 's3', 's4', 's5'].includes(v)) sqStyle = v; } catch (_) {}
   const HL = { '그리핀도르': '#f3d7b1', '슬리데린': '#d9dee2', '래번클로': '#e8c9a0', '후플푸프': '#2a2522' };
   const firstScent = (p) => Array.isArray(p.amortentia) && p.amortentia[0] ? (typeof p.amortentia[0] === 'string' ? p.amortentia[0] : p.amortentia[0].scent) : '';
   const wandShort = (p) => { const w = p.wand || {}; return [w.wood, w.core].filter(Boolean).join(' · '); };
@@ -1193,6 +1370,14 @@
           <div class="two">${chars.map((p) => `<div style="${hv(p)}">${one ? '' : `<p class="who">${esc(p.name || '')}<small>${en(p)}</small></p>`}
             ${rows.map(([t, fn]) => `<p class="r"><i>${t}</i><b>${esc(fn(p) || '')}</b></p>`).join('')}</div>`).join('')}</div>
           <p class="sign ital">Yours sincerely, The Sorting Hat</p></div></div>`;
+    } else if (style === 's5') {
+      const g = (p) => `<p><i>${one ? 'WISHES FOR' : 'GIFT FOR ' + esc((chars.find((q) => q !== p) || {}).name || '')}</i><b>${esc(p.gift || '')}</b>${esc(p.gift_reason ? p.gift_reason.split(/(?<=\.)\s/)[0] : '')}</p>`;
+      html = `<div class="fr"></div><div class="fr2"></div>${[[14, 14], [510, 14], [14, 510], [510, 510]].map(([x, y]) => `<i class="cr" style="left:${x}px;top:${y}px"></i>`).join('')}
+        <div class="in"><p class="k1">The pleasure of your company is requested at</p><h1>The Yule Ball</h1><p class="k2">${one ? 'for' : 'for the partners'}</p>
+          <div class="names">${chars.map((p, i) => `${i ? '<span class="amp">&amp;</span>' : ''}<span class="nmb">${esc(p.name || '')}<span class="hs">${en(p)}</span></span>`).join('')}</div>
+          ${one ? '' : `<p class="hl">${esc(rel.ask_short || '')}</p>`}
+          <div class="gifts">${chars.map(g).join('')}</div>
+          <p class="when">Christmas night · The Great Hall · Eight o'clock<b>HOGWARTS SCHOOL OF WITCHCRAFT AND WIZARDRY</b></p></div>`;
     } else {
       // 학생증: 직업은 빼고 이름·기숙사·학년·패트로누스·지팡이만
       const photos = state.photos || [];
@@ -1227,7 +1412,7 @@
     el.className = `sq ${style}${one ? ' one' : ''}`;
     el.innerHTML = html;
     const base = one ? `${chars[0].name || '인물'}` : `${chars[0].name || '인물1'}_${chars[1].name || '인물2'}`;
-    el.dataset.file = fname(`${base}_${{ s1: '대출카드', s2: '통지서', s3: '학생증', s4: '학생증' }[style]}`);
+    el.dataset.file = fname(`${base}_${{ s1: '대출카드', s2: '통지서', s3: '학생증', s4: '학생증', s5: '무도회초대장' }[style]}`);
   }
 
   // ---------- 학생증 보조: 짙은 기숙사 톤, 바코드, 직인 ----------
@@ -1403,7 +1588,7 @@
 
   // 캔버스 → PNG 파일
   async function toFile(sheet) {
-    const bg = SAVE_BG[document.body.className] || '#ffffff';
+    const bg = sheet.classList.contains('xmas') ? '#132f25' : (SAVE_BG[document.body.className] || '#ffffff');
     sheet.classList.add('saving'); sheet.style.borderRadius = '0'; sheet.style.boxShadow = 'none';
     try {
       // 휴대폰에서도 PC 배치로 찍히게, 넓은 창에서 그린 것처럼 렌더합니다.
@@ -1435,11 +1620,12 @@
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       if (target.kind === 'square' && isId() && sqLang === 'en' && !enReady()) await ensureEn();
       // 화면에 무엇이 보이든, 저장할 모양을 화면 밖에 새로 그려서 찍습니다.
-      const parts = target.kind === 'square' ? [0] : (split ? [1, 2] : [0]);
+      const parts = (target.kind === 'square' || target.kind === 'xmas') ? [0] : (split ? [1, 2] : [0]);
       const files = [];
       for (const part of parts) {
         const el = document.createElement('div'); $('stage').appendChild(el);
         if (target.kind === 'square') squareCard(el);
+        else if (target.kind === 'xmas') { xmasSheet(el, state.characters, state.relationship); el.style.width = '1000px'; el.style.borderRadius = '0'; }
         else if (target.kind === 'pair') pairSheet(el, state.characters, state.relationship, part);
         else soloSheet(el, state.characters[target.i], part);
         el.querySelectorAll('.tools').forEach((t) => t.remove());
@@ -1467,7 +1653,7 @@
     clearTimeout(persistTimer);
     persistTimer = setTimeout(() => {
       const { images, ...base } = state.base;   // 이미지는 용량이 커서 빼고 저장
-      const item = { id: base.job, at: Date.now(), solo: state.solo, characters: state.characters, relationship: state.relationship, photos: state.photos || [], photoSrc: state.photoSrc || [], photoCrop: state.photoCrop || [], en: state.en || null, base: { ...base, images: [] } };
+      const item = { id: base.job, at: Date.now(), solo: state.solo, characters: state.characters, relationship: state.relationship, photos: state.photos || [], photoSrc: state.photoSrc || [], photoCrop: state.photoCrop || [], en: state.en || null, xmasOnly: !!state.xmasOnly, xmasWith: !!state.xmasWith, base: { ...base, images: [] } };
       const list = loadRecent().filter((x) => x.id !== item.id);
       list.unshift(item); saveRecent(list);
     }, 300);
@@ -1479,7 +1665,7 @@
       const names = (x.characters || []).map((p) => esc(p.name || '이름 없음')).join(' × ');
       const dots = (x.characters || []).map((p) => `<i style="background:${house(p.house).c}"></i>`).join('');
       const d = new Date(x.at); const when = `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-      return `<li><span class="hs">${dots}</span><span class="who">${names}</span><span class="when">${when}</span><button type="button" class="btn" data-open="${esc(x.id)}">열기</button><button type="button" class="del" data-del="${esc(x.id)}">삭제</button></li>`;
+      return `<li><span class="hs">${dots}</span><span class="who">${names}${x.xmasOnly ? ' <span class="n2">크리스마스</span>' : (x.characters || []).some((p) => p && p.gift) ? ' <span class="n2">+크리스마스</span>' : ''}</span><span class="when">${when}</span><button type="button" class="btn" data-open="${esc(x.id)}">열기</button><button type="button" class="del" data-del="${esc(x.id)}">삭제</button></li>`;
     }).join('');
   }
   $('recentList').addEventListener('click', (e) => {
@@ -1488,7 +1674,8 @@
     if (b.dataset.open) {
       const x = loadRecent().find((y) => y.id === b.dataset.open); if (!x) return;
       streams.forEach((ac) => ac.abort()); streams = [];
-      state = { solo: x.solo, characters: x.characters, relationship: x.relationship, photos: x.photos || [], photoSrc: x.photoSrc || [], photoCrop: x.photoCrop || [], en: x.en || null, done: true, base: x.base, editing: null, busy: null };
+      state = { solo: x.solo, characters: x.characters, relationship: x.relationship, photos: x.photos || [], photoSrc: x.photoSrc || [], photoCrop: x.photoCrop || [], en: x.en || null, xmasOnly: !!x.xmasOnly, xmasWith: !!x.xmasWith, done: true, base: x.base, editing: null, busy: null };
+      if (state.xmasOnly) setView(3, true); else if (view === 3) setView(1, true);
       renderLive(); finishButtons(); show(result);
       $('remain').textContent = '저장해 둔 결과를 불러왔습니다.';
     }
@@ -1538,9 +1725,13 @@
       amortentia: [{ scent: '빗자루 손잡이의 나무 냄새', source: '경기장에서 보낸 시간에서 온 냄새다.' }, { scent: '갓 구운 빵 냄새', source: '연회장에 늦게 들어와도 남겨 두던 자리에서 온 냄새다.' }, { scent: '잉크 냄새', source: '옆자리에서 늘 무언가 적고 있던 사람의 냄새다.' }],
       boggart: '쓰러진 채 대답하지 않는 친구들', boggart_reason: '자기 몸은 아끼지 않지만 곁의 사람을 지키지 못하는 것은 견디지 못한다. 먼저 뛰어드는 버릇의 뒷면이 이 두려움이다.',
       career: '오러', career_reason: '위험한 상황에서 먼저 움직이는 성향과 실전 감각이 그대로 쓰이는 직업이다. 서류 업무는 서툴지만 현장 판단이 빨라 동료들이 함께 나가고 싶어 하는 쪽에 속한다.' };
+    const XA = { dress_robe: '목까지 단추를 채운 짙은 남색 로브. 장식은 은 단추 하나뿐이다.', dance: '스텝은 정확한데 표정이 굳어 있다. 세 번째 곡부터 웃기 시작한다.', gift: '손바닥만 한 수첩과 깃펜', gift_reason: '늘 손등에 메모를 적는 상대를 보고 골랐다. 첫 장에 짧은 룬 문자 한 줄을 남겼다.', mirror: '아무도 풀지 못한 문서를 다 읽어 낸 자신', mirror_reason: '옆자리에서 누군가 그 결과를 함께 들여다보고 있다.' };
+    const XB = { dress_robe: '빌린 검은 로브에 넥타이를 느슨하게 맸다. 소매가 조금 짧다.', dance: '박자는 자주 놓치지만 파트너를 놓치지는 않는다.', gift: '손뜨개 남색 목도리', gift_reason: '겨울마다 목이 비어 있는 게 신경 쓰였다. 끝단에 은색 실로 이니셜을 넣었다.', mirror: '연회장에 친구들이 전부 모여 있는 장면', mirror_reason: '빈자리 없이, 다치거나 지친 사람 없이 모두 웃고 있다.' };
+    const XR = { ask: '먼저 말을 꺼낸 쪽은 도이현이다. 도서관 서가 사이에서 책을 대신 들어 주며 물었고, 한서윤은 대답 대신 읽던 페이지에 책갈피를 끼웠다.', ask_short: '서가 사이에서 받은 신청, 책갈피로 한 대답' };
+    if (qs.get('demo') === 'xmas') { Object.assign(A, XA); Object.assign(B, XB); }
     render(qs.get('demo') === 'solo' ? { characters: [B] } : {
       relationship: { headline: '금지 구역의 공범', summary: '기숙사 대항전에서는 서로를 가장 먼저 견제하는 사이다. 시험 기간에는 같은 책상에서 밤을 새우고, 감점을 받을 때는 대체로 둘이 함께다. 한쪽이 계획을 세우면 다른 쪽이 먼저 문을 연다.',
-        points: [{ delta: 20, by: '플리트윅 교수', reason: '둘이 함께 풀어낸 고대 룬 문자 수수께끼로 수업 시간을 아꼈다.' }, { delta: -30, by: '스네이프 교수', reason: '통금 뒤 금지된 서고 앞에서 나란히 붙잡혔다.' }] },
+        points: [{ delta: 20, by: '플리트윅 교수', reason: '둘이 함께 풀어낸 고대 룬 문자 수수께끼로 수업 시간을 아꼈다.' }, { delta: -30, by: '스네이프 교수', reason: '통금 뒤 금지된 서고 앞에서 나란히 붙잡혔다.' }], ...(qs.get('demo') === 'xmas' ? XR : {}) },
       characters: [A, B] });
     $('remain').textContent = '미리보기 화면입니다.';
     show(result);

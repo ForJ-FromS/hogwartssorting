@@ -102,6 +102,30 @@ const CHARACTER = {
 };
 
 const CHARACTER_TOOL = { name: 'character_result', description: '한 인물의 기숙사 배정 결과를 기록합니다.', input_schema: CHARACTER };
+
+// ---------- 크리스마스 (기간 한정) ----------
+const XMAS_CHAR = {
+  dress_robe: str('크리스마스 무도회에 입는 드레스 로브. 색·소재·입는 태도. 1~2문장.'),
+  dance: str('춤 실력과 무도회에서의 모습. 1~2문장.'),
+  gift: str('상대에게 준 선물 하나 (1인이면 받고 싶은 선물). 물건 이름 짧게.'),
+  gift_reason: str('왜 그 선물인지. 2문장.'),
+  mirror: str('소망의 거울 앞에 섰을 때 보이는 것. 한 줄.'),
+  mirror_reason: str('왜 그것이 보이는지. 1~2문장.'),
+};
+const XMAS_CHAR_KEYS = Object.keys(XMAS_CHAR);
+const XMAS_CHAR_TOOL = { name: 'xmas_character_result', description: '한 인물의 크리스마스 항목을 기록합니다.', input_schema: { type: 'object', properties: { name: str('인물 이름'), house: { type: 'string', enum: HOUSES }, ...XMAS_CHAR }, required: ['name', 'house', ...XMAS_CHAR_KEYS] } };
+const XMAS_REL = {
+  ask: str('무도회 신청 장면. 누가 먼저, 어디서, 어떻게 물었고 상대는 어떻게 답했는지. 2~3문장.'),
+  ask_short: str('그 장면을 초대장에 들어갈 한 줄로. 20자 안팎. 명사형.'),
+};
+const XMAS_REL_TOOL = { name: 'xmas_relationship_result', description: '두 인물의 크리스마스 무도회 장면을 기록합니다.', input_schema: { type: 'object', properties: { names: { type: 'array', items: str('인물 이름'), minItems: 2, maxItems: 2 }, ...XMAS_REL }, required: ['names', 'ask', 'ask_short'] } };
+// 한 번에 모드: 기존 도구에 크리스마스 항목을 덧붙인 도구
+const CHARACTER_XMAS_TOOL = { name: 'character_result', description: CHARACTER_TOOL.description, input_schema: { ...CHARACTER, properties: { ...CHARACTER.properties, ...XMAS_CHAR }, required: [...CHARACTER.required, ...XMAS_CHAR_KEYS] } };
+const XMAS_NOTE = `[크리스마스 항목] 호그와트의 크리스마스 무도회(트리위저드 시합 때의 Yule Ball과 같은 행사)가 열린다고 가정합니다.
+- dress_robe: 평소 교복 입는 태도가 드레스 로브에도 이어지게 씁니다. 자료의 원래 의상을 옮기지 않습니다.
+- gift: 페어라면 상대에게 준 선물입니다. 상대의 습관이나 약점을 본 사람이 고를 법한 물건으로, 왜 골랐는지가 상대를 어떻게 보고 있는지를 드러내게 씁니다. 1인이라면 받고 싶은 선물입니다.
+- mirror: 소망의 거울은 가장 간절한 소망을 비춥니다. 자료의 욕망·결핍에서 근거를 찾고, 자료에 없는 사연을 지어내지 않습니다. 페어라면 상대가 비칠 수도, 아닐 수도 있습니다.`;
+const XMAS_NOTE_REL = `[크리스마스 항목] 호그와트의 크리스마스 무도회가 열린다고 가정합니다. ask 에는 두 사람 중 누가 먼저 파트너 신청을 했는지, 어디서 어떻게 물었고 상대가 어떻게 답했는지를 구체적인 장면으로 씁니다. 두 사람의 성격과 관계가 드러나야 합니다.`;
 const RELATION_TOOL = {
   name: 'relationship_result',
   description: '두 인물의 호그와트 안 관계를 기록합니다.',
@@ -144,15 +168,19 @@ const FIELD_GROUPS = {
   owls: ['owls'],
   patronus: ['patronus', 'patronus_reason'],
   boggart: ['boggart', 'boggart_reason'],
+  dress: ['dress_robe', 'dance'],
+  gift: ['gift', 'gift_reason'],
+  mirror: ['mirror', 'mirror_reason'],
   amortentia: ['amortentia'],
   career: ['career', 'career_reason'],
 };
-const GROUP_LABEL = { house: '기숙사와 해석', alt: '모자가 망설인 기숙사', uniform: '교복 입는 법', best: '잘하는 과목', weak: '약한 과목', habits: '습관', wand: '지팡이', owls: 'O.W.L. 성적', patronus: '패트로누스', boggart: '보가트', amortentia: '아모텐시아', career: '졸업 후 직업', relationship: '두 사람의 관계' };
+const GROUP_LABEL = { house: '기숙사와 해석', alt: '모자가 망설인 기숙사', uniform: '교복 입는 법', best: '잘하는 과목', weak: '약한 과목', habits: '습관', wand: '지팡이', owls: 'O.W.L. 성적', patronus: '패트로누스', boggart: '보가트', amortentia: '아모텐시아', career: '졸업 후 직업', relationship: '두 사람의 관계', dress: '드레스 로브와 춤', gift: '선물', mirror: '소망의 거울', ask: '무도회 신청' };
 
 // ---------- 결과 점검 ----------
 // 모양이 어긋난 값은 고치고, 빠진 항목 목록을 돌려줍니다.
-function normalizeCharacter(r) {
-  if (!r || typeof r !== 'object') return { fixed: {}, missing: CHARACTER.required.slice() };
+function normalizeCharacter(r, extraKeys) {
+  const req = extraKeys ? CHARACTER.required.concat(extraKeys) : CHARACTER.required;
+  if (!r || typeof r !== 'object') return { fixed: {}, missing: req.slice() };
   const out = { ...r };
   const str = (v) => (typeof v === 'string' ? v.trim() : (v == null ? '' : String(v)));
   if (Array.isArray(out.habits)) out.habits = out.habits.map((h) => (typeof h === 'string' ? h : (h && (h.text || h.habit)) || '')).filter(Boolean);
@@ -160,7 +188,7 @@ function normalizeCharacter(r) {
   if (Array.isArray(out.owls)) out.owls = out.owls.map((o) => (o && typeof o === 'object' ? { subject: str(o.subject), grade: str(o.grade).toUpperCase().slice(0, 1) } : null)).filter((o) => o && o.subject && /^[OEAPD]$/.test(o.grade));
   if (out.wand && typeof out.wand !== 'object') delete out.wand;
   const missing = [];
-  for (const k of CHARACTER.required) {
+  for (const k of req) {
     const v = out[k];
     if (k === 'habits' || k === 'owls' || k === 'amortentia') { if (!Array.isArray(v) || v.length === 0) missing.push(k); }
     else if (k === 'wand') { const w = v || {}; if (CHARACTER.properties.wand.required.some((kk) => !str(w[kk]))) missing.push(k); }
@@ -228,8 +256,9 @@ module.exports = async function handler(req, res) {
   }
 
   const body = typeof req.body === 'string' ? safeParse(req.body) : req.body || {};
-  const part = ['relationship', 'redo', 'en'].includes(body.part) ? body.part : 'character';
+  const part = ['relationship', 'redo', 'en', 'xmas_character', 'xmas_relationship'].includes(body.part) ? body.part : 'character';
   const resume = body.resume === true;
+  const xmas = body.xmas === true;   // 한 번에 모드: 프로필 + 크리스마스
   const solo = body.mode === 'solo';
   const index = body.index === 1 ? 1 : 0;
   const text = String(body.text || '').slice(0, MAX_TEXT).trim();
@@ -318,7 +347,7 @@ module.exports = async function handler(req, res) {
   // ---------- 항목 다시 해석 (비스트리밍, 결과당 15회 · IP당 하루 40회) ----------
   if (part === 'redo') {
     const group = String(body.field || '');
-    const isRel = group === 'relationship';
+    const isRel = group === 'relationship' || group === 'ask';
     if (!isRel && !FIELD_GROUPS[group]) return res.status(400).json({ error: '다시 해석할 수 없는 항목입니다.' });
     const current = (body.current && typeof body.current === 'object') ? body.current : {};
     const note = String(body.note || '').slice(0, 300).trim();
@@ -328,8 +357,8 @@ module.exports = async function handler(req, res) {
       if (n > 15) return res.status(429).json({ error: '이 결과에서 다시 해석할 수 있는 횟수를 다 썼습니다.' });
     } catch (_) {}
 
-    const keys = isRel ? ['headline', 'summary', 'points'] : FIELD_GROUPS[group];
-    const srcProps = isRel ? RELATION_TOOL.input_schema.properties : CHARACTER.properties;
+    const keys = group === 'ask' ? ['ask', 'ask_short'] : (isRel ? ['headline', 'summary', 'points'] : FIELD_GROUPS[group]);
+    const srcProps = group === 'ask' ? XMAS_REL : (isRel ? RELATION_TOOL.input_schema.properties : { ...CHARACTER.properties, ...XMAS_CHAR });
     const props = {}; for (const k of keys) props[k] = srcProps[k];
     const redoTool = { name: 'redo_fields', description: '지정한 항목만 다시 씁니다.', input_schema: { type: 'object', properties: props, required: keys } };
 
@@ -341,6 +370,8 @@ module.exports = async function handler(req, res) {
     if (group === 'house' && forcedHouse) ask.push(`기숙사는 ${forcedHouse}로 정합니다. 왜 그 기숙사인지를 자료를 근거로 해석합니다.`);
     if (group === 'house' && !forcedHouse) ask.push('기숙사는 바꿔도, 유지해도 됩니다. 유지한다면 해석과 근거는 새로 씁니다.');
     if (!isRel && current.house && group !== 'house') ask.push(`이 인물은 ${current.house} 소속입니다. 이에 맞게 씁니다.`);
+    if (['dress', 'gift', 'mirror'].includes(group)) ask.push(XMAS_NOTE + (solo ? '\n(1인: gift 는 받고 싶은 선물)' : ''));
+    if (group === 'ask') ask.push(XMAS_NOTE_REL);
     if (note) ask.push(`사용자 요청: ${note}`);
     ask.push('반드시 redo_fields 도구로만 답합니다.');
 
@@ -370,7 +401,7 @@ module.exports = async function handler(req, res) {
       const b = (d.content || []).find((x) => x.type === 'tool_use');
       if (!b || !b.input) return res.status(502).json({ error: '결과를 읽지 못했습니다. 다시 시도해 주세요.' });
       let patch = b.input;
-      if (!isRel) { const n = normalizeCharacter({ ...current, ...patch }); patch = {}; for (const k of keys) patch[k] = n.fixed[k]; }
+      if (!isRel && !['dress', 'gift', 'mirror'].includes(group)) { const n = normalizeCharacter({ ...current, ...patch }); patch = {}; for (const k of keys) patch[k] = n.fixed[k]; }
       return res.status(200).json({ patch });
     } catch (e) {
       console.error('redo failed', e);
@@ -381,7 +412,20 @@ module.exports = async function handler(req, res) {
   // ---------- 지시문 ----------
   const lines = [];
   let tool;
-  if (part === 'relationship') {
+  if (part === 'xmas_relationship') {
+    tool = XMAS_REL_TOOL;
+    lines.push('자료에 있는 두 인물의 크리스마스 무도회 장면만 씁니다. 개별 프로필은 쓰지 않습니다.');
+    lines.push(XMAS_NOTE_REL);
+    if (names.some(Boolean)) lines.push(`인물 이름: ${names.map((n, i) => n || `(자료에서 ${i + 1}번째로 등장하는 인물)`).join(' / ')}`);
+    houses.forEach((h, i) => { if (h) lines.push(`${names[i] || `${i + 1}번째 인물`}은 ${h} 소속.`); });
+  } else if (part === 'xmas_character') {
+    tool = XMAS_CHAR_TOOL;
+    const who = names[index] ? `「${names[index]}」` : (solo ? '자료의 인물' : (index === 0 ? '자료에 먼저 등장하는 인물' : '자료에 두 번째로 등장하는 인물'));
+    lines.push(solo ? `${who} 한 명의 크리스마스 항목만 씁니다.` : `자료에는 두 인물이 있습니다. 이번에는 ${who} 한 명의 크리스마스 항목만 씁니다. 다른 인물은 선물 상대로만 참고합니다.`);
+    if (!solo && names.some(Boolean)) lines.push(`두 인물의 이름: ${names.map((n, i) => n || `(자료에서 ${i + 1}번째로 등장하는 인물)`).join(' / ')}`);
+    lines.push(houses[index] ? `이 인물의 기숙사는 ${houses[index]}.` : '기숙사는 자료나 첨부한 예전 카드에 적힌 대로 쓰고, 없으면 자료를 보고 판단합니다.');
+    lines.push(XMAS_NOTE + (solo ? '\n(1인: gift 는 받고 싶은 선물)' : ''));
+  } else if (part === 'relationship') {
     tool = RELATION_TOOL;
     if (resume) lines.push(RESUME_NOTE_REL);
     lines.push('자료에 있는 두 인물의 호그와트 안 관계만 정리합니다. 개별 프로필은 쓰지 않습니다.');
@@ -389,7 +433,7 @@ module.exports = async function handler(req, res) {
     if (names.some(Boolean)) lines.push(`인물 이름: ${names.map((n, i) => n || `(자료에서 ${i + 1}번째로 등장하는 인물)`).join(' / ')}`);
     houses.forEach((h, i) => { if (h) lines.push(`${names[i] || `${i + 1}번째 인물`}은 ${h} 소속으로 정해짐.`); });
   } else {
-    tool = CHARACTER_TOOL;
+    tool = xmas ? CHARACTER_XMAS_TOOL : CHARACTER_TOOL;
     const who = names[index] ? `「${names[index]}」` : (solo ? '자료의 인물' : (index === 0 ? '자료에 먼저 등장하는 인물' : '자료에 두 번째로 등장하는 인물'));
     lines.push(solo
       ? `${who} 한 명을 정리합니다.`
@@ -397,7 +441,9 @@ module.exports = async function handler(req, res) {
     if (!solo && names.some(Boolean)) lines.push(`두 인물의 이름: ${names.map((n, i) => n || `(자료에서 ${i + 1}번째로 등장하는 인물)`).join(' / ')}`);
     if (houses[index]) lines.push(`이 인물의 기숙사는 ${houses[index]}로 지정됨. 이 기숙사로 배정하고 그 이유를 해석할 것.`);
     if (resume) lines.push(RESUME_NOTE);
+    if (xmas) lines.push(XMAS_NOTE + (solo ? '\n(1인: gift 는 받고 싶은 선물)' : ''));
   }
+  if (part === 'relationship' && xmas) { tool = { ...RELATION_TOOL, input_schema: { ...RELATION_TOOL.input_schema, properties: { ...RELATION_TOOL.input_schema.properties, ...XMAS_REL }, required: [...RELATION_TOOL.input_schema.required, 'ask', 'ask_short'] } }; lines.push(XMAS_NOTE_REL); }
   const content = [
     ...images.map((im) => ({ type: 'image', source: { type: 'base64', media_type: im.media_type, data: im.data } })),
     { type: 'text', text: `${lines.join('\n')}\n\n아래는 자료입니다.${images.length ? ' 첨부한 이미지도 자료에 포함됩니다.' : ''}\n\n<자료>\n${text || '(텍스트 없음 — 이미지 참고)'}\n</자료>` },
@@ -419,7 +465,7 @@ module.exports = async function handler(req, res) {
       headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: part === 'relationship' ? 2000 : 16000,
+        max_tokens: part === 'relationship' ? 3000 : (part === 'xmas_relationship' ? 1500 : (part === 'xmas_character' ? 3000 : 16000)),
         stream: true,
         system: SYSTEM,
         messages: [{ role: 'user', content }],
@@ -474,11 +520,11 @@ module.exports = async function handler(req, res) {
       return res.end();
     }
     if (part === 'character') {
-      let { fixed, missing } = normalizeCharacter(result);
+      let { fixed, missing } = normalizeCharacter(result, xmas ? XMAS_CHAR_KEYS : null);
       if (missing.length) {
         console.warn('character missing fields, filling', missing.join(','), 'stop=' + stop);
         try {
-          const props = {}; for (const k of missing) props[k] = CHARACTER.properties[k];
+          const props = {}; for (const k of missing) props[k] = CHARACTER.properties[k] || XMAS_CHAR[k];
           const fillTool = { name: 'fill_fields', description: '빠진 항목만 채웁니다.', input_schema: { type: 'object', properties: props, required: missing } };
           const r2 = await fetch('https://api.anthropic.com/v1/messages', {
             method: 'POST',
@@ -496,7 +542,7 @@ module.exports = async function handler(req, res) {
           if (r2.ok) {
             const d2 = await r2.json();
             const b2 = (d2.content || []).find((b) => b.type === 'tool_use');
-            if (b2 && b2.input) { const n2 = normalizeCharacter({ ...fixed, ...b2.input }); fixed = n2.fixed; missing = n2.missing; }
+            if (b2 && b2.input) { const n2 = normalizeCharacter({ ...fixed, ...b2.input }, xmas ? XMAS_CHAR_KEYS : null); fixed = n2.fixed; missing = n2.missing; }
           } else console.error('fill error', r2.status, (await r2.text()).slice(0, 300));
         } catch (e) { console.error('fill failed', e); }
         if (missing.length) console.error('still missing after fill', missing.join(','));
